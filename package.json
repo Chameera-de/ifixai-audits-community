@@ -1,7 +1,7 @@
 {
   "name": "ifixai-audits-community",
   "displayName": "iFixAI Audits (Community)",
-  "publisher": "Chameera-de",
+  "publisher": "ChameeraDeSilva",
   "description": "Inspect iFixAI JSON scorecards and run a local mock audit from Explorer.",
   "version": "0.2.1",
   "license": "Apache-2.0",
