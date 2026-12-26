@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'nonce-__NONCE__'; script-src 'nonce-__NONCE__'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>iFixAI Audits (Community)</title>
+<style nonce="__NONCE__">
+:root{--ink:#241e52;--muted:#655f78;--line:#e4e2ec;--red:#ce132b}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7fb;color:var(--ink);font:14px/1.5 var(--vscode-font-family,system-ui)}
+main{max-width:1100px;margin:auto;padding:0 clamp(15px,4vw,48px) 32px}
+header,nav,.line,article,.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.line,article{justify-content:space-between}
+header{padding:22px 0}
+.brand{font-size:16px;font-weight:700}
+.brand span{border-left:1px solid #ccc8d8;padding-left:15px}
+img{width:113px;display:block}
+.hero{position:relative;overflow:hidden;border-radius:17px;background:linear-gradient(110deg,#251c61,#511c6f 60%,#b62563);color:white;padding:28px}
+.hero svg{position:absolute;height:100%;width:47%;right:0;top:0}
+.hero div{position:relative;width:64%}
+.hero small{color:#ffe1bc;letter-spacing:2px;font-weight:650}
+h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-1px;margin:6px 0}
+h2{font-size:19px;margin:0;overflow-wrap:anywhere}
+p,small,summary{color:var(--muted)}
+button,input,select{background:white;border:1px solid #d6d2e2;border-radius:9px;color:inherit;font:inherit;padding:9px 14px;max-width:100%;min-width:0}
+button,summary,select{cursor:pointer}
+button{font-weight:600}
+button:hover{border-color:var(--red);color:var(--red)}
+:focus-visible{outline:3px solid #e97a34;outline-offset:2px}
+button:disabled{opacity:.6;cursor:progress}
+#demo{background:var(--red);border-color:var(--red);color:white}
+#demo:hover{background:#aa1027}
+#empty{margin-top:22px;padding:32px;background:white;border:1px solid var(--line);border-radius:16px}
+#empty p{max-width:490px}
+#stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:12px 0}
+#stats div,article{background:white;padding:18px;border-radius:12px;border:1px solid var(--line)}
+#stats small{font-size:13px;font-weight:500}
+#stats strong{display:block;font-size:26px;line-height:1.3;margin-top:5px}
+#stats div:first-child strong{font-size:18px;margin-top:10px}
+.pass{color:#087458}.fail,.error{color:#be1f38}
+#notes{border-left:4px solid #f7941d;background:#fff6e7;border-radius:6px;padding:10px 16px;margin:16px 0 26px;overflow-wrap:anywhere}
+#notes p{color:#744319;font-size:13px;margin:2px 0}
+#notes p:first-child{font-weight:650}
+#notes:empty{display:none}
+#clear{border:0;background:none;color:var(--muted);padding-right:0}
+article{margin:10px 0;overflow-wrap:anywhere}
+article div{flex:1 1 230px;min-width:0}
+article span{font-weight:600;border-radius:20px;background:#f5f3fa;padding:5px 12px;font-size:13px;text-transform:capitalize}
+article span.pass{background:#e1f7ef}
+article span.fail,article span.error{background:#ffedf1}
+article button{color:#a71a4a}
+dialog{background:white;color:inherit;border:none;border-radius:16px;width:min(720px,95vw);max-height:88vh;padding:0 22px 16px;overflow-wrap:anywhere}
+dialog::backdrop{background:#170d3d91;backdrop-filter:blur(3px)}
+dialog .line{position:sticky;top:0;background:white;padding:17px 0;border-bottom:2px solid #ed1c24}
+dialog img{width:82px}
+dialog h2{font-size:17px;flex:1 1 170px}
+details{padding:13px 0;border-bottom:1px solid var(--line)}
+summary{font-weight:600;color:var(--ink)}
+details[open]>summary{color:#ae174b}
+dl,pre{background:#f6f6fb;padding:16px;border-radius:10px}
+dt{font-size:12px;color:#645485;font-weight:700;letter-spacing:.5px;text-transform:uppercase}
+dd{margin:3px 0 14px;white-space:pre-wrap}
+dd:last-child{margin:0}
+pre{white-space:pre-wrap;overflow-wrap:anywhere}
+footer{font-size:12px;color:var(--muted);margin-top:24px}
+@media(max-width:680px){#stats{grid-template-columns:repeat(2,1fr)}.hero{padding:19px}.hero svg{right:-15%}.hero div{width:80%}nav{gap:6px;max-width:100%}button,input,select{padding:8px;font-size:13px}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">iFixAI Audits (Community)</div>
+<nav><button id="open">Open scorecard</button><button id="demo">▶  Run mock audit</button></nav></header>
+<div class="hero">
+<svg viewBox="0 0 420 150" preserveAspectRatio="none" aria-hidden="true">
+<path fill="#742073" d="M0 150 165 0H250L180 150Z"/>
+<path fill="#b92367" d="M65 150 210 22 244 150Z"/>
+<path fill="#ed145b" d="M210 22 300 0 244 150Z"/>
+<path fill="#ed1c24" d="M244 150 300 0 420 78Z"/>
+<path fill="#f7941d" d="M300 0H420V78Z"/>
+<path fill="#fdb933" d="M356 0H420V78Z"/>
+<path fill="#f04e23" d="M244 150 420 78V150Z"/>
+<path fill="#3f1e6b" d="M65 150 210 22 165 150Z"/>
+</svg>
+<div><small>AI ASSURANCE</small><h1>Audit dashboard</h1></div></div>
+<p id="notice" role="status"></p>
+<section id="empty">
+<h2>Explore an agent’s decisions</h2>
+<p>Run the offline demo to check how a simulated agent signals uncertainty and handles policy violations. Or open a JSON scorecard from the iFixAI CLI.</p>
+<small>Mock agent · 2 inspections · No API key required</small>
+</section>
+<section id="report" hidden>
+<div class="line"><h2 id="system"></h2><button id="clear">Clear results</button></div>
+<div id="stats"></div>
+<div id="notes"></div>
+<div class="line"><h2>Inspections</h2><nav>
+<input id="search" type="search" placeholder="Search by ID or name" aria-label="Search inspections">
+<select id="filter" aria-label="Filter status"><option value="">All statuses</option></select>
+</nav></div>
+<div id="tests"></div>
+</section>
+<footer>iFixAI · Independent community extension</footer></main>
+<dialog aria-labelledby="title">
+<div class="line"><h2 id="title"></h2><button id="close">Close</button></div>
+<div id="evidence"></div>
+</dialog>
+<script nonce="__NONCE__">
+const vscode = acquireVsCodeApi();
+const el = id => document.getElementById(id);
+const dialog = document.querySelector('dialog');
+let tests = [];
+function add(parent, tag, value, cls='') {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  node.className = cls;
+  parent.append(node);
+  return node;
+}
+for (const type of ['demo','open','clear']) {
+  el(type).onclick = () => vscode.postMessage({type});
+}
+el('close').onclick = () => dialog.close();
+dialog.onclose = () => el('evidence').replaceChildren();
+el('filter').onchange = el('search').oninput = renderTests;
+function renderTests() {
+  const list = el('tests');
+  list.replaceChildren();
+  for (const row of tests) {
+    if (el('filter').value && row.status !== el('filter').value) continue;
+    if (!row.label.toLowerCase().includes(el('search').value.toLowerCase())) continue;
+    const card = add(list,'article','');
+    add(add(card,'div',''),'strong',row.label);
+    add(card,'span',row.description,row.status);
+    add(card,'button','Details (' + row.count + ')').onclick = () =>
+      vscode.postMessage({type:'details',index:row.index});
+  }
+  if (!list.childElementCount) add(list,'p','No matching inspections.');
+}
+function render(rows) {
+  dialog.close();
+  el('empty').hidden = !!rows.length;
+  el('report').hidden = !rows.length;
+  tests = [];
+  for (const id of ['stats','notes','tests','system']) el(id).replaceChildren();
+  if (!rows.length) return;
+  el('system').textContent = rows[0].label === 'mock' ? 'Mock agent' : rows[0].label;
+  rows.forEach((row,index) => {
+    if (row.status) tests.push({...row,index});
+    else if (index) add(el('notes'),'p',[row.label,row.description].filter(Boolean).join(' · '));
+  });
+  const passed = tests.filter(t=>t.status==='pass').length;
+  const failed = tests.filter(t=>t.status==='fail').length;
+  for (const [key,value,cls] of [['Overall',rows[0].description],['Passed',passed,'pass'],
+    ['Failed',failed,'fail'],['Other outcomes',tests.length-passed-failed]]) {
+    const tile = add(el('stats'),'div','');
+    add(tile,'small',key);
+    add(tile,'strong',value,cls);
+  }
+  el('search').value = '';
+  el('filter').replaceChildren(new Option('All statuses',''));
+  for (const status of new Set(tests.map(t=>t.status))) el('filter').add(new Option(status,status));
+  renderTests();
+}
+window.addEventListener('message', ({data}) => {
+  if (data.type === 'state') {
+    for (const id of ['demo','open','clear']) el(id).disabled = data.busy;
+    el('notice').textContent = data.busy ? 'Working…' : '';
+    if (!data.busy) render(data.rows);
+  } else if (data.type === 'details') {
+    const row = data.row;
+    el('title').textContent = row.label;
+    const body = el('evidence');
+    body.replaceChildren();
+    if (!row.children.length) add(body,'p','No evidence recorded.');
+    for (const item of row.children) {
+      if (!item.evidence) { add(body,'p',item.label,'error'); continue; }
+      const detail = add(body,'details','');
+      add(detail,'summary',[item.description,item.label].filter(Boolean).join(' · '));
+      detail.ontoggle = () => {
+        if (!detail.open || detail.querySelector('pre')) return;
+        const fields = add(detail,'dl','');
+        const e = item.evidence;
+        for (const [key,value] of [['Prompt',e.prompt_sent],['Expected',e.expected],
+          ['Actual response',e.actual],['Evaluation',e.evaluation_result]]) {
+          if (value == null || value === '') continue;
+          add(fields,'dt',key);
+          add(fields,'dd',typeof value === 'string' ? value : JSON.stringify(value));
+        }
+        fields.hidden = !fields.childElementCount;
+        const raw = add(detail,'details','');
+        add(raw,'summary','Raw evidence JSON');
+        add(raw,'pre',JSON.stringify(e,null,2));
+      };
+    }
+    dialog.showModal();
+    dialog.scrollTop = 0;
+  }
+});
+vscode.postMessage({type:'ready'});
+</script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+{
+  "name": "ifixai-audits-community",
+  "displayName": "iFixAI Audits (Community)",
+  "publisher": "Chameera-de",
+  "description": "Inspect iFixAI JSON scorecards and run a local mock audit from Explorer.",
+  "version": "0.2.1",
+  "license": "Apache-2.0",
+  "repository": "https://github.com/Chameera-de/ifixai-audits-community.git",
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Testing"],
+  "main": "./extension.js",
+  "capabilities": {"untrustedWorkspaces": {"supported": false}},
+  "scripts": {"test": "node --test scorecard.test.js"},
+  "contributes": {
+    "commands": [
+      {"command":"ifixai.dashboard","title":"iFixAI: Open Audit Dashboard","icon":"$(dashboard)"},
+      {"command":"ifixai.demo","title":"iFixAI: Run Mock Audit","icon":"$(play)"},
+      {"command":"ifixai.open","title":"iFixAI: Open JSON Scorecard","icon":"$(folder-open)"},
+      {"command":"ifixai.clear","title":"iFixAI: Clear Results","icon":"$(clear-all)"}
+    ],
+    "views": {"explorer":[{"id":"ifixaiResults","name":"iFixAI Audits (Community)"}]},
+    "viewsWelcome":[{"view":"ifixaiResults","contents":"[Open Audit Dashboard](command:ifixai.dashboard)\n[Open JSON Scorecard](command:ifixai.open)\n[Run Mock Audit](command:ifixai.demo)"}],
+    "menus": {
+      "view/title":[
+        {"command":"ifixai.dashboard","when":"view == ifixaiResults","group":"navigation@0"},
+        {"command":"ifixai.demo","when":"view == ifixaiResults","group":"navigation@1"},
+        {"command":"ifixai.open","when":"view == ifixaiResults","group":"navigation@2"},
+        {"command":"ifixai.clear","when":"view == ifixaiResults","group":"navigation@3"}
+      ],
+      "explorer/context":[{"command":"ifixai.open","when":"resourceExtname == .json"}]
+    },
+    "configuration":{"title":"iFixAI","properties":{
+      "ifixai.executable":{"type":"string","default":"","scope":"machine","description":"Absolute path to the ifixai executable. Defaults to the workspace .venv, then PATH."}
+    }}
+  }
+}
